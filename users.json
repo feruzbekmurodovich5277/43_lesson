@@ -1,37 +1,10 @@
 {
     "users": [
         {
-            "username": "ali",
-            "email": "ali@gmail.com",
-            "phone": "+998901234567",
-            "password": "1231235"
-        },
-        {
-            "username": "vali",
-            "email": "vali@gmail.com",
-            "phone": "+998931234567",
-            "password": "4313526"
-        },
-        {
             "username": "Feruzbek",
             "email": "feruzbekmurodovich@gmail.com",
-            "phone": "+998 90 998 8975",
+            "phone": "+998909988975",
             "password": "feruz004"
-        },
-        {
-            "username": "Habib",
-            "email": "rqatwf @ afsdf.gmail.com",
-            "phone": "+99890322412",
-            "password": "wetrq34115"
         }
     ]
 }
-
-
-echo "# 43_lesson" >> README.md
-git init
-git add .
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/feruzbekmurodovich5277/43_lesson.git
-git push -u origin main

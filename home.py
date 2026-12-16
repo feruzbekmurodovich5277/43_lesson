@@ -4,6 +4,7 @@ from PyQt5.QtWidgets import (
     QLabel,
     QPushButton,
     QVBoxLayout,
+    QHBoxLayout
 )
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QIcon
@@ -18,6 +19,13 @@ class Home(QWidget):
         self.setGeometry(400, 200, 500, 300)
 
         layout = QVBoxLayout()
+        # sidebar =QWidget()
+        # self.setFixedWidth(250)
+        # sidebar.setStyleSheet("backgroud-color: #292477;")
+
+        # sidebar_layout=QVBoxLayout()
+
+        
 
         self.label = QLabel("Welcome to Home Page!")
         self.label.setAlignment(Qt.AlignCenter)
@@ -41,3 +49,4 @@ class Home(QWidget):
         layout.addWidget(self.btn_exit)
 
         self.setLayout(layout)
+  

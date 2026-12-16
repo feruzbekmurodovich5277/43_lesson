@@ -28,10 +28,11 @@ class Login(QWidget):
 
         self.label = QLabel("Welcome Back!")
         self.label.setStyleSheet(
-            " font-size: 30px; color: #8B5CF6; border: 8px solid blue;  font-weight:bold",
+            " font-size: 30px; color: #8B5CF6; border: 8px solid blue;  font-weight:bold; border-radius: 25px; padding: 10px 25px",
         )
         self.label.setAlignment(Qt.AlignCenter)
         self.label1=QLabel("Tizimga kirish uchun ma'lumotlaringizni kiriting")
+        self.label1.setStyleSheet("padding: 10px 40px; color: black;")
         self.label1.setAlignment(Qt.AlignCenter)
         self.username = QLineEdit()
         self.username.setPlaceholderText("Username yoki Email kiriting...")
@@ -44,11 +45,11 @@ class Login(QWidget):
         self.show_password = QCheckBox("🔐Parolni ko'rsatish")
 
         self.button = QPushButton("➡️Kirish")
-        self.button.setStyleSheet("background-color: #2563EB; color: white;")
+        self.button.setStyleSheet("background-color: #2563EB; color: white; border-radius:15px; padding:10px 25px; font-size: 15px;")
         self.button.clicked.connect(self.kirish)
         self.btnEnter = QPushButton("👤+ Ro'yxatdan o'tish")
         self.btnEnter.clicked.connect(self.royxatdan_otish)
-        self.btnEnter.setStyleSheet("color: #2563EB;")
+        self.btnEnter.setStyleSheet("color: blue;padding: 10px; font-size: 15px;")
      
 
         layout.addRow(self.label)
@@ -70,8 +71,8 @@ class Login(QWidget):
             self.password.setEchoMode(QLineEdit.Password)
 
     def kirish(self):
-        ism = self.username.text()
-        passw = self.password.text()
+        ism = self.username.text().strip()
+        passw = self.password.text().strip()
 
         if ism =="":
             QMessageBox.critical(self, "Xatolik", "Username yoki Email kiriting!")
@@ -83,7 +84,7 @@ class Login(QWidget):
         try:
             with open("users.json", "r", encoding="utf-8") as file:
                 baza = json.load(file)
-        except:
+        except FileNotFoundError:
             baza = {"users": []}
 
 
@@ -92,13 +93,14 @@ class Login(QWidget):
                 QMessageBox.information(self,"Info!", "Muvaffaqiyatli kirdingiz!")  
                 self.home_window = Home()
                 self.home_window.show()
-                self.close()             
-            else:
-                QMessageBox.warning(self,"Ogohlantirish!", "Bu username / email yoki parol noto'g'ri!")
-                return 
+                self.close()
+                return             
+        QMessageBox.warning(self,"Ogohlantirish!", "Bu username / email yoki parol noto'g'ri!")
+
+
     def royxatdan_otish(self):
-        self.register_window=Registratsiya()
-        self.register_window.show()
+        self.registr_window=Registratsiya()
+        self.registr_window.show()
         self.close()
 
 
